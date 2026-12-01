@@ -45,6 +45,8 @@ network_access = true
 ## 구조
 
 ```
+agents/
+└── issue-reporter.md        실패 시 GitHub 이슈 등록 (스킬 공용)
 skills/ebid/
 ├── SKILL.md                 규칙 (검색·응답·첨부 판독)
 ├── scripts/                 공개 CLI 4개(공고 검색·계약 검색·개찰·첨부) + _ebid/ 내부 패키지 (codes.json 에 코드 매핑)
@@ -61,6 +63,11 @@ skills/ebid/
 | 딥링크를 열었는데 목록 화면만 뜸 | URL 이 중간에 잘린 것. 결과 JSON 의 `딥링크` 값을 통째로 복사 |
 | 계약 건 링크가 없음 | 계약공개현황 화면은 URL 파라미터를 읽지 않아 건별 링크가 원래 없음. `default.do?menuId=NPRO20001` 에서 계약명으로 조회 |
 | `--detail` 이 느림 | 건당 요청 1회. 기본 30건 상한 — 기간을 좁히거나 `--detail-limit` 조정 |
+
+### 실패하면 이슈가 자동으로 등록됩니다
+
+사이트나 도구 쪽 문제로 실패하면(네트워크·입력 문제는 제외) `issue-reporter` 에이전트가 이 저장소에 이슈를 올리고 주소를 한 줄로 알려 줍니다.
+같은 증상의 열린 이슈가 있으면 새로 만들지 않습니다. GitHub 에 로그인돼 있지 않으면(`gh auth login`) 등록만 건너뜁니다. 서브에이전트를 쓸 수 있는 환경(Claude Code 등)에서 동작합니다.
 
 ## 소스 한계
 
