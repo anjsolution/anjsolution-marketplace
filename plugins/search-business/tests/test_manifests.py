@@ -32,3 +32,13 @@ def test_requirements_only_requests():
 def test_skill_tree_exists():
     assert (PLUGIN / "skills/ebid/scripts/_ebid/__init__.py").exists()
     assert (PLUGIN / "skills/ebid/references").is_dir()
+
+
+def test_issue_tracker_agent():
+    """실패 절차가 부르는 에이전트 파일이 있고, 이름이 SKILL.md 의 호출 이름과 맞는지."""
+    agent = PLUGIN / "agents/issue-tracker.md"
+    fm = agent.read_text(encoding="utf-8").split("---")[1]
+    assert re.search(r"^name: issue-tracker$", fm, re.M)
+    assert "repository" in _load(".claude-plugin/plugin.json")
+    for skill in (PLUGIN / "skills").glob("*/SKILL.md"):
+        assert "search-business:issue-tracker" in skill.read_text(encoding="utf-8"), skill.parent.name
