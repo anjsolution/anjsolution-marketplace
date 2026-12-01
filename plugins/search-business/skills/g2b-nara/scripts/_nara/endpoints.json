@@ -1,0 +1,428 @@
+{
+ "_설명": "나라장터 웹 화면이 쓰는 내부 API 표. 화면이 바뀌면 이 파일만 고친다. screen 은 menu-info 헤더(그 API 를 부르는 화면), datamap 은 본문을 감싸는 이름, body 는 화면이 보내는 기본값. 재조사 방법은 references/nara-API-재조사.md. paging.style 은 index(startIndex/endIndex) 또는 page(currentPage), size 는 한 페이지 최대(넘기면 응답이 끊기거나 조용히 잘린다). 목록 API 는 list_key(응답 배열 키)·date_keys·keyword_keys·type_key(업무구분 코드를 넣는 필드)로 검색 조건을 채운다",
+ "screens": {
+  "PNPE001_01": {
+   "menuNo": "01175",
+   "menuCangVal": "PNPE001_01",
+   "bsneClsfCd": "%EC%97%85130026",
+   "scrnNo": "00941"
+  },
+  "PNPE027_01": {
+   "menuNo": "01196",
+   "menuCangVal": "PNPE027_01",
+   "bsneClsfCd": "%EC%97%85130026",
+   "scrnNo": "06085"
+  },
+  "PBOC007_01": {
+   "menuNo": "01523",
+   "menuCangVal": "PBOC007_01",
+   "bsneClsfCd": "%EC%97%85130028",
+   "scrnNo": "02128"
+  },
+  "PNPG007_01": {
+   "menuNo": "15003",
+   "menuCangVal": "PNPG007_01",
+   "bsneClsfCd": "%EC%97%85130026",
+   "scrnNo": "08457"
+  },
+  "FIUA009_01": {
+   "menuNo": "13677",
+   "menuCangVal": "FIUA009_01",
+   "bsneClsfCd": "%EC%97%85130020",
+   "scrnNo": "05665"
+  }
+ },
+ "endpoints": {
+  "공고목록": {
+   "path": "/pn/pnp/pnpe/BidPbac/selectBidPbacScrollTypeList.do",
+   "screen": "PNPE001_01",
+   "datamap": "dlBidPbancLstM",
+   "max_days": 365,
+   "body": {
+    "untyBidPbancNo": "",
+    "bidPbancNo": "",
+    "bidPbancOrd": "",
+    "prcmBsneUntyNoOrd": "",
+    "prcmBsneSeCd": "",
+    "bidPbancNm": "",
+    "pbancPstgDt": "",
+    "ldocNoVal": "",
+    "bidPrspPrce": "",
+    "ctrtDmndRcptNo": "",
+    "dmstcOvrsSeCd": "",
+    "pbancKndCd": "",
+    "ctrtTyCd": "",
+    "bidCtrtMthdCd": "",
+    "scsbdMthdCd": "",
+    "fromBidDt": "",
+    "toBidDt": "",
+    "minBidPrspPrce": "",
+    "maxBidPrspPrce": "",
+    "bsneAllYn": "Y",
+    "frcpYn": "Y",
+    "rsrvYn": "Y",
+    "laseYn": "Y",
+    "untyGrpGb": "",
+    "dmstNm": "",
+    "pbancPicNm": "",
+    "odnLmtLgdngCd": "",
+    "odnLmtLgdngNm": "",
+    "intpCd": "",
+    "intpNm": "",
+    "dtlsPrnmNo": "",
+    "dtlsPrnmNm": "",
+    "slprRcptDdlnYn": "",
+    "lcrtTyCd": "",
+    "isMas": "",
+    "isElpdt": "",
+    "oderInstUntyGrpNo": "",
+    "instSearchRangeYn": "",
+    "esdacYn": "",
+    "infoSysCd": "정010029",
+    "contxtSeCd": "콘010006",
+    "bidDateType": "R",
+    "brcoOrgnCd": "",
+    "deptOrgnCd": "",
+    "isShop": "",
+    "srchTy": "0",
+    "cangParmVal": "",
+    "currentPage": "",
+    "recordCountPerPage": "1000",
+    "startIndex": 1,
+    "endIndex": 1000
+   },
+   "paging": {
+    "style": "index",
+    "size": 1000
+   },
+   "list_key": "result",
+   "date_keys": [
+    "fromBidDt",
+    "toBidDt"
+   ],
+   "keyword_keys": [
+    "bidPbancNm"
+   ],
+   "type_key": "prcmBsneSeCd"
+  },
+  "개찰목록": {
+   "path": "/pn/pnp/pnpe/BidPbac/selectBidPbancOnbsRsltList.do",
+   "screen": "PNPE001_01",
+   "datamap": "dlBidPbancOnbsRsltM",
+   "max_days": 365,
+   "body": {
+    "bidPbancNo": "",
+    "bidPbancOrd": "",
+    "prcmBsneSeCd": "",
+    "bidPbancNm": "",
+    "pbancPstgDt": "",
+    "usrDocNoVal": "",
+    "bidPrspPrce": "",
+    "ctrtDmndRcptNo": "",
+    "dmstcOvrsSeCd": "",
+    "pbancKndCd": "",
+    "ctrtTyCd": "",
+    "bidCtrtMthdCd": "",
+    "scsbdMthdCd": "",
+    "fromBidDt": "",
+    "toBidDt": "",
+    "minBidPrspPrce": "",
+    "maxBidPrspPrce": "",
+    "currentPage": 1,
+    "recordCountPerPage": "1000",
+    "bsneAllYn": "Y",
+    "frcpYn": "Y",
+    "rsrvYn": "Y",
+    "laseYn": "Y",
+    "slprRcptDdlnYn": "",
+    "untyGrpGb": "",
+    "dmstNm": "",
+    "dmstUntyGrpNo": "",
+    "odnLmtLgdngCd": "",
+    "odnLmtLgdngNm": "",
+    "intpCd": "",
+    "intpNm": "",
+    "lcrtTyCd": "",
+    "dtlsPrnmNo": "",
+    "dtlsPrnmNm": "",
+    "bidDateType": "R",
+    "isMas": "",
+    "isElpdt": "",
+    "esdacYn": "",
+    "infoSysCd": "정010029",
+    "contxtSeCd": "콘010006",
+    "isShop": "",
+    "srchTy": "1",
+    "cangParmVal": "",
+    "instSearchRangeYn": ""
+   },
+   "paging": {
+    "style": "page",
+    "size": 1000
+   },
+   "list_key": "result",
+   "date_keys": [
+    "fromBidDt",
+    "toBidDt"
+   ],
+   "keyword_keys": [
+    "bidPbancNm"
+   ],
+   "type_key": "prcmBsneSeCd"
+  },
+  "낙찰목록": {
+   "path": "/pn/pnp/pnpe/BidPbac/selectBidPbancLastSfbrList.do",
+   "screen": "PNPE001_01",
+   "datamap": "dlBidPbancLastSfbrM",
+   "max_days": 365,
+   "body": {
+    "bidPbancNo": "",
+    "bidPbancOrd": "",
+    "prcmBsneSeCd": "",
+    "bidPbancNm": "",
+    "pbancPstgDt": "",
+    "usrDocNoVal": "",
+    "bidPrspPrce": "",
+    "ctrtDmndRcptNo": "",
+    "dmstcOvrsSeCd": "",
+    "pbancKndCd": "",
+    "ctrtTyCd": "",
+    "bidCtrtMthdCd": "",
+    "scsbdMthdCd": "",
+    "fromBidDt": "",
+    "toBidDt": "",
+    "minBidPrspPrce": "",
+    "maxBidPrspPrce": "",
+    "currentPage": 1,
+    "recordCountPerPage": "1000",
+    "bsneAllYn": "Y",
+    "frcpYn": "Y",
+    "rsrvYn": "Y",
+    "laseYn": "Y",
+    "slprRcptDdlnYn": "",
+    "untyGrpGb": "",
+    "dmstNm": "",
+    "dmstUntyGrpNo": "",
+    "odnLmtLgdngCd": "",
+    "intpCd": "",
+    "intpNm": "",
+    "lcrtTyCd": "",
+    "dtlsPrnmNo": "",
+    "dtlsPrnmNm": "",
+    "bidDateType": "R",
+    "isMas": "",
+    "isElpdt": "",
+    "esdacYn": "",
+    "infoSysCd": "정010029",
+    "contxtSeCd": "콘010006",
+    "isShop": "",
+    "srchTy": "2",
+    "cangParmVal": "",
+    "instSearchRangeYn": ""
+   },
+   "paging": {
+    "style": "page",
+    "size": 1000
+   },
+   "list_key": "result",
+   "date_keys": [
+    "fromBidDt",
+    "toBidDt"
+   ],
+   "keyword_keys": [
+    "bidPbancNm"
+   ],
+   "type_key": "prcmBsneSeCd"
+  },
+  "연기목록": {
+   "path": "/pn/pnp/pnpg/pspmPbanc/selectPspmPbancList.do",
+   "screen": "PNPG007_01",
+   "datamap": "dlParamM",
+   "body": {
+    "currentPage": 1,
+    "recordCountPerPage": "1000",
+    "bidPbancNo": "",
+    "pbancInstUntyGrpNo": "",
+    "bidPbancNm": "",
+    "fromYmd": "",
+    "toYmd": ""
+   },
+   "paging": {
+    "style": "page",
+    "size": 1000
+   },
+   "list_key": "dlPspmPbancL",
+   "date_keys": [
+    "fromYmd",
+    "toYmd"
+   ],
+   "keyword_keys": [
+    "bidPbancNm"
+   ],
+   "type_key": null
+  },
+  "통합검색": {
+   "path": "/fi/fiu/fiua/UntySrch/srchUntyTotal.do",
+   "screen": "FIUA009_01",
+   "datamap": "dlSrchParamM",
+   "max_days": 1826,
+   "body": {
+    "currentPage": 1,
+    "recordCountPerPage": "100",
+    "searchKeyword": "",
+    "researchKeyword": "",
+    "reSelectValue": "",
+    "srchSeCd": "",
+    "saveTime": "",
+    "untySrchSeCd": "",
+    "bizNm": "",
+    "bizNo": "",
+    "mindCd": "",
+    "mindNm": "",
+    "prcmMaagSeCd": "",
+    "bizYmdDiv": "",
+    "bizYmd": "",
+    "startBizYmd": "",
+    "endBizYmd": "",
+    "pbancInstUntyGrpNo": "",
+    "pbancInstUntyGrpNm": "",
+    "dmstUntyGrpNo": "",
+    "dmstUntyGrpNm": "",
+    "prcmBsneAreaCd": "조070001 조070002 조070003 조070004 조070005",
+    "frcpYn": "N",
+    "laseYn": "N",
+    "rsrvYn": "N",
+    "ctrtTyCd": "",
+    "startInptDt": "",
+    "endInptDt": "",
+    "startPbancPstgDt": "",
+    "endPbancPstgDt": "",
+    "bidCtrtMthdCd": "",
+    "dtlsItemNo": "",
+    "dtlsItemNm": "",
+    "oderSrchItm01": "",
+    "dmndSrchItm01": "",
+    "dmndSrchItm02": "",
+    "dmndSrchItm03": "",
+    "dmndSrchItm04": "",
+    "dmndSrchItm05": "",
+    "pbancSrchItm01": "",
+    "pbancSrchItm02": "",
+    "startPbancSrchItm03": "",
+    "endPbancSrchItm03": "",
+    "pbancSrchItm04": "",
+    "pbancSrchItm05": "",
+    "pbancSrchItm06": "",
+    "pbancSrchItm07": "",
+    "pbancSrchItm08": "",
+    "pbancSrchItm09": "",
+    "pbancSrchItm10": "",
+    "pbancSrchItm11": "",
+    "ctrtSrchItm01": "",
+    "ctrtSrchItm02": "",
+    "ctrtSrchItm03": "",
+    "ctrtSrchItm04": "",
+    "ctrtSrchItm05": "",
+    "ctrtSrchItm06": "",
+    "ctrtSrchItm07": "",
+    "ctrtSrchItm08": "",
+    "ctrtSrchItm09": "",
+    "ctrtSrchItm10": "",
+    "ctrtSrchItm11": "",
+    "ctrtSrchItm12": "",
+    "ctrtSrchItm13": "",
+    "ctrtSrchItm14": "",
+    "ctrtSrchItm15": ""
+   },
+   "paging": {
+    "style": "page",
+    "size": 100
+   },
+   "list_key": "dlTotalSrchL",
+   "date_keys": [
+    "startBizYmd",
+    "endBizYmd"
+   ],
+   "keyword_keys": [
+    "searchKeyword",
+    "bizNm"
+   ],
+   "type_key": "prcmBsneAreaCd"
+  },
+  "공고판별": {
+   "path": "/pn/pnp/pnpe/commBidPbac/selectBidPbacNoCnt.do",
+   "screen": "PNPE027_01",
+   "datamap": "dmParam",
+   "body": {
+    "bidPbancNo": "",
+    "bidPbancOrd": ""
+   }
+  },
+  "상세_공사": {
+   "path": "/pn/pnp/pnpe/facilBidPbac/selectFacilAnncMngV.do",
+   "screen": "PNPE027_01",
+   "datamap": "dmItemMap",
+   "body": {
+    "bidPbancNo": "",
+    "bidPbancOrd": ""
+   }
+  },
+  "상세_기술용역": {
+   "path": "/pn/pnp/pnpe/TechBidPbac/selectTechAnncMngV.do",
+   "screen": "PNPE027_01",
+   "datamap": "dmItemMap",
+   "body": {
+    "bidPbancNo": "",
+    "bidPbancOrd": ""
+   }
+  },
+  "상세_물품용역": {
+   "path": "/pn/pnp/pnpe/ItemBidPbac/selectItemAnncMngV.do",
+   "screen": "PNPE027_01",
+   "datamap": "dmItemMap",
+   "body": {
+    "bidPbancNo": "",
+    "bidPbancOrd": ""
+   }
+  },
+  "개찰상세": {
+   "path": "/pb/pbo/pboc/OnbsRslt/selectOnbsRsltSbidSrvc.do",
+   "screen": "PBOC007_01",
+   "datamap": "dlSrchOnbsRsltBidInM",
+   "body": {
+    "bidPbancNo": "",
+    "bidPbancOrd": "000",
+    "bidClsfNo": "0",
+    "bidPrgrsOrd": "000",
+    "prcmBsneSeCd": "",
+    "bidPgstCd": "개찰완료",
+    "bzmnRegNo": "",
+    "reOpenPbancYN": "",
+    "currentPage": 1,
+    "recordCountPerPage": "5000"
+   }
+  },
+  "첨부목록": {
+   "path": "/fs/fsc/fscb/UntyAtchFile/selectUntyAtchFileList.do",
+   "screen": "PNPE027_01",
+   "datamap": "dlUntyAtchFileM",
+   "body": {
+    "untyAtchFileNo": "",
+    "atchFileSqnos": "",
+    "bsnePath": "PNPE",
+    "bsneClsfCd": "업130026",
+    "tblNm": "PBANC_BID_PBANC",
+    "colNm": "ITEM_PBANC_UNTY_ATCH_FILE_NO",
+    "webPathUse": "N",
+    "isScanEnabled": false,
+    "imgUrl": "",
+    "atchFileKndCds": "",
+    "ignoreAtchFileKndCds": "",
+    "kbrdrIds": "",
+    "kuploadId": "",
+    "viewMode": "view",
+    "ignoreScrnIndtYn": ""
+   }
+  }
+ }
+}
